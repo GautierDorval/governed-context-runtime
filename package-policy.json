@@ -283,7 +283,7 @@
     "default": "CC-BY-4.0"
   },
   "declarationDigests": {
-    "CITATION.cff": "ca97bd1212f35847edf35611e25fee41a96096fbd5864282a8dddc7aa354ed06",
+    "CITATION.cff": "65a284ac10ceca040c97b9b8fc238f9bee6efa67fa58ec5f51aeb3312a74b93a",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "LICENSES/CC-BY-4.0.txt": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
     "NOTICE.md": "7a7934e2ab684919e334e11b13c70f9859087bbc9fa23e140df7662bc65cd385"

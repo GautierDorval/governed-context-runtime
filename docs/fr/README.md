@@ -48,23 +48,27 @@ WebMCP pourrait fournir une autre interface vers ce parcours, mais cette référ
 
 ## Version de référence
 
-L’édition de référence 0.3.1-proposed est une préversion dont les contrats restent proposés. Citer v0.3.1-proposed et le commit exact exécuté ; la release GitHub atteste sa publication. Le service hébergé suit un cycle de publication distinct. Ce dépôt contient le code de référence hors ligne et des exemples fictifs, sans regrouper le service hébergé, son corpus de production ou un déploiement clé en main pour d’autres domaines. L’étiquette de publication historique et ce candidat ultérieur désignent des sélections distinctes. Épingler le commit exact et les empreintes des fichiers ; une étiquette Git seule ne garantit pas l’immutabilité.
+L’édition de référence 0.3.1-proposed contient les contrats proposés et des exemples exécutables hors ligne. La publication GitHub de v0.3.1-proposed atteste l’édition historique du 6 novembre 2026. Citez la version archivée à l’aide de son DOI. Pour toute autre révision, conservez aussi le commit Git exact et les empreintes des fichiers utilisés. Le service hébergé et son corpus de production suivent leur propre cycle de publication. Un déploiement sur un autre domaine exige un corpus et une politique de confiance propres à ce domaine.
 
 ## Citation et cadre théorique
 
-Utiliser [CITATION.cff](../../CITATION.cff) pour citer ce logiciel de Gautier Dorval
-([ORCID 0009-0000-2056-3271](https://orcid.org/0009-0000-2056-3271)), avec l’édition
-de référence et le commit exact exécuté. Aucun DOI logiciel n’a été réservé pour
-cette préparation. La date de release existante appartient à l’édition historique
-de référence, pas à un nouveau dépôt d’archive.
+Gautier Dorval a publié sur Zenodo, le 29 novembre 2026, la version
+`0.3.1-proposed+snapshot.a5ee6b3` de Governed Context Runtime. Elle contient le
+code de référence pour sélectionner un paquet de contexte, en vérifier
+l’intégrité et décider de son admission selon la politique locale du consommateur.
+
+[Citer cette version du logiciel · DOI 10.5281/zenodo.24659373](https://doi.org/10.5281/zenodo.24659373) ·
+[Accéder aux fichiers sur Zenodo](https://zenodo.org/records/24659373) ·
+[Référence bibliographique](../../CITATION.cff).
+
+L’archive correspond au [commit `a5ee6b3`](https://github.com/GautierDorval/governed-context-runtime/tree/a5ee6b34f7015dbac98787ce6a8194900b34e3c6).
+Pour reproduire un travail effectué à partir d’une autre révision, consignez aussi
+le commit exécuté. L’édition historique `0.3.1-proposed` date du 6 novembre 2026.
+Le service hébergé suit son propre cycle de déploiement.
 
 La [monographie sur la gouvernance interprétative](https://doi.org/10.5281/zenodo.24422492)
-fournit le cadre théorique. Son DOI identifie le livre, pas ce logiciel.
-L’implémentation de référence, la monographie et les analyses ultérieures des
-preuves conservées du pilote restent des objets distincts, chacun avec sa portée
-de preuve. Les droits Apache-2.0 du logiciel, CC BY 4.0 de la documentation et
-les droits réservés des visuels d’identité restent ceux de [NOTICE.md](../../NOTICE.md) ;
-la licence du code du livre ne les remplace pas.
+développe le cadre théorique. Les droits du logiciel et de l’archive sont répartis
+par composant dans [NOTICE.md](../../NOTICE.md) et dans le fichier `RIGHTS.md` du ZIP.
 
 ## Choisir le contexte
 

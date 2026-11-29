@@ -230,28 +230,48 @@ assert(
   !/^\s*["']?license["']?\s*:/m.test(file('CITATION.cff').toString()),
   'CFF lists alternative licences; the split is declared in NOTICE.md',
 );
-// This closed CFF profile keeps the software identity separate from its book reference.
+// The checker runs without installed dependencies. Only the two reviewed CFF
+// blocks may introduce nested publication identities. Everything left over
+// must match the historical root profile below.
 const citationText = file('CITATION.cff').toString();
-assert.equal((citationText.match(/^type: software$/gm) ?? []).length, 1, 'citation: software type');
-assert(
-  !/^["']?(?:doi|preferred-citation)["']?\s*:/m.test(citationText),
-  'citation: no software DOI or preferred book citation',
-);
-assert.equal((citationText.match(/^authors:$/gm) ?? []).length, 1, 'citation: one software author block');
-assert(
-  citationText.includes(
-    'authors:\n  - family-names: Dorval\n    given-names: Gautier\n    orcid: https://orcid.org/0009-0000-2056-3271\n',
-  ),
-  'citation: reviewed software author and ORCID',
-);
-assert.equal((citationText.match(/^references:$/gm) ?? []).length, 1, 'citation: one reference list');
-assert(citationText.includes('references:\n  - type: book\n'), 'citation: related monograph is a book');
-assert.equal((citationText.match(/^    doi: 10\.5281\/zenodo\.24422492$/gm) ?? []).length, 1, 'citation: book DOI');
-// Only this reviewed book block is exempt from the software edition gates.
-// Other indented or quoted duplicate fields remain errors, as in the original profile.
-const reviewedBookReference =
-  'references:\n  - type: book\n    title: "Interpretive governance of AI systems: Reconstruction fidelity, control architectures and preliminary empirical studies"\n    authors:\n      - family-names: Dorval\n        given-names: Gautier\n        orcid: https://orcid.org/0009-0000-2056-3271\n    year: 2026\n    version: 1.0.0\n    doi: 10.5281/zenodo.24422492\n    url: https://doi.org/10.5281/zenodo.24422492\n';
-const softwareCitation = citationText.replace(reviewedBookReference, '');
+const repository = 'https://github.com/GautierDorval/governed-context-runtime';
+const authorOrcid = 'https://orcid.org/0009-0000-2056-3271';
+/** @param {number} indent */
+const authorLines = indent =>
+  ['- family-names: Dorval', '  given-names: Gautier', '  orcid: ' + authorOrcid].map(
+    line => ' '.repeat(indent) + line,
+  );
+const reviewedArchive = [
+  'preferred-citation:',
+  '  type: software',
+  '  title: "Governed Context Runtime: Reference runtime, contracts and context pack verification"',
+  '  authors:',
+  ...authorLines(4),
+  '  version: 0.3.1-proposed+snapshot.a5ee6b3',
+  '  date-released: 2026-11-29',
+  '  doi: 10.5281/zenodo.24659373',
+  '  commit: a5ee6b34f7015dbac98787ce6a8194900b34e3c6',
+  '  repository-code: ' + repository,
+  '  url: https://zenodo.org/records/24659373',
+  '',
+].join('\n');
+const reviewedBook = [
+  'references:',
+  '  - type: book',
+  '    title: "Interpretive governance of AI systems: Reconstruction fidelity, control architectures and preliminary empirical studies"',
+  '    authors:',
+  ...authorLines(6),
+  '    year: 2026',
+  '    version: 1.0.0',
+  '    doi: 10.5281/zenodo.24422492',
+  '    url: https://doi.org/10.5281/zenodo.24422492',
+  '',
+].join('\n');
+let softwareCitation = citationText;
+for (const block of [reviewedArchive, reviewedBook]) {
+  assert(softwareCitation.includes('\n' + block), 'citation: reviewed ' + block.split(':')[0]);
+  softwareCitation = softwareCitation.replace('\n' + block, '\n');
+}
 // Preserve the reviewed historical release date; a Git tag alone is not an immutability guarantee.
 // This is an edition-specific CFF profile, not a general YAML/date validator.
 const citationDates = [...softwareCitation.matchAll(/^[^\S\r\n]*["']?date-released["']?[^\S\r\n]*:[^\r\n]*/gm)];
@@ -269,13 +289,40 @@ assert.equal(docs.documentVersion, REFERENCE_EDITION, 'edition: documentation so
 const citationVersions = [...softwareCitation.matchAll(/^[^\S\r\n]*["']?version["']?[^\S\r\n]*:[^\r\n]*/gm)];
 assert.equal(citationVersions.length, 1, 'edition: exactly one plain CFF version');
 assert.equal(citationVersions[0][0], 'version: ' + REFERENCE_EDITION, 'edition: CFF');
-assert(citationText.includes(reviewedBookReference), 'citation: reviewed monograph identity');
 // Bind current citation prose without constraining historical records or the rest of the wording.
 /** @param {string} text */
 const editionMentions = text => text.match(/\bv?\d+\.\d+\.\d+-proposed\b/g) ?? [];
 const citationMessages = [...softwareCitation.matchAll(/^[^\S\r\n]*["']?message["']?[^\S\r\n]*:[^\r\n]*/gm)];
 assert.equal(citationMessages.length, 1, 'edition: exactly one citation message');
 assert.deepEqual(editionMentions(citationMessages[0][0]), ['v' + REFERENCE_EDITION], 'edition: citation message');
+// Check the original section boundaries too: removing a correctly spelled
+// block from the middle of a YAML sequence can otherwise hide invalid nesting.
+assert.equal(citationText, softwareCitation + reviewedArchive + reviewedBook, 'citation: root, archive and book order');
+const messageLine = citationMessages[0][0];
+assert.match(messageLine, /^message: "/, 'citation: plain root key and quoted message');
+assert.doesNotThrow(() => JSON.parse(messageLine.slice('message: '.length)), 'citation: invalid quoted message');
+assert.deepEqual(
+  softwareCitation.trimEnd().split('\n'),
+  [
+    'cff-version: 1.2.0',
+    messageLine,
+    'title: "Governed Context Runtime"',
+    'type: software',
+    citationVersions[0][0],
+    citationDates[0][0],
+    'authors:',
+    ...authorLines(2),
+    'url: ' + repository,
+    'repository-code: ' + repository,
+    'keywords:',
+    '  - governed context',
+    '  - context packs',
+    '  - verification',
+    '  - Model Context Protocol',
+    '  - AI governance',
+  ],
+  'citation: closed root software identity',
+);
 for (const lang of /** @type {const} */ (['en', 'fr']))
   assert.deepEqual(
     editionMentions(docs[lang].status),

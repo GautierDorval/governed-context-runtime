@@ -436,16 +436,46 @@ for (const extra of [
   );
 }
 
-for (const variant of ['software-doi', 'preferred-book', 'author-orcid', 'book-doi', 'book-type']) {
-  test('software and related book remain distinct after refreshed digests: ' + variant, async t =>
+/** @type {Array<[string, string | RegExp, string]>} */
+const citationMutations = [
+  ['root DOI belongs to book', 'cff-version:', 'doi: 10.5281/zenodo.24422492\ncff-version:'],
+  ['preferred book', '  type: software', '  type: book'],
+  ['missing root author ORCID', '    orcid: https://orcid.org/0009-0000-2056-3271\n', ''],
+  [
+    'wrong archive ORCID',
+    '      orcid: https://orcid.org/0009-0000-2056-3271',
+    '      orcid: https://orcid.org/0000-0002-1825-0097',
+  ],
+  ['book DOI as archive DOI', '  doi: 10.5281/zenodo.24659373', '  doi: 10.5281/zenodo.24422492'],
+  ['concept DOI as archive DOI', '  doi: 10.5281/zenodo.24659373', '  doi: 10.5281/zenodo.24659372'],
+  ['root edition as archive version', '+snapshot.a5ee6b3', ''],
+  ['root date as archive date', '  date-released: 2026-11-29', '  date-released: 2026-11-06'],
+  ['different archive source', '  commit: a5ee6b3', '  commit: 8615d33'],
+  [
+    'repeated archive DOI',
+    '  doi: 10.5281/zenodo.24659373',
+    '  doi: 10.5281/zenodo.24659373\n  doi: 10.5281/zenodo.24659373',
+  ],
+  ['second preferred citation', 'references:', 'preferred-citation:\n  type: software\nreferences:'],
+  ['extra reference', 'references:', 'references:\n  - type: book\n    title: Additional book'],
+  ['unreviewed root field', 'cff-version:', 'identifiers: []\ncff-version:'],
+  [
+    'archive inserted into the root keyword list',
+    /(keywords:\n)((?:  - [^\n]+\n)+)(preferred-citation:\n[\s\S]+?)(?=references:\n)/,
+    '$1$3$2',
+  ],
+  ['root message splits the author block', /(message:[^\n]+\n)([\s\S]*?authors:\n)/, '$2$1'],
+  ['root message is a YAML collection', /^message: (".*")$/m, 'message: [$1]'],
+  ['changed book DOI', '    doi: 10.5281/zenodo.24422492', '    doi: 10.5281/zenodo.24659373'],
+  ['software as book type', '  - type: book', '  - type: software'],
+];
+for (const [variant, before, after] of citationMutations) {
+  test('bibliographic profile refuses ' + variant + ' after refreshed digests', async t =>
     withCopy(t, async dir => {
       await edit(dir, 'CITATION.cff', text => {
-        if (variant === 'software-doi') return text + 'doi: 10.5281/zenodo.24422492\n';
-        if (variant === 'preferred-book') return text + 'preferred-citation:\n  type: book\n';
-        if (variant === 'author-orcid') return text.replace('    orcid: https://orcid.org/0009-0000-2056-3271\n', '');
-        if (variant === 'book-doi')
-          return text.replace('    doi: 10.5281/zenodo.24422492', '    doi: 10.5281/zenodo.1');
-        return text.replace('  - type: book', '  - type: software');
+        const changed = text.replace(before, after);
+        assert.notEqual(changed, text, 'mutation applies to the accepted profile');
+        return changed;
       });
       const raw = await readFile(join(dir, 'CITATION.cff'));
       await edit(dir, 'package-policy.json', text => {
@@ -464,7 +494,7 @@ for (const variant of ['cff-message', 'en-status', 'fr-status', 'both-status']) 
   test('current citation refuses a stale edition after refreshed digests: ' + variant, async t =>
     withCopy(t, async dir => {
       if (variant === 'cff-message') {
-        await edit(dir, 'CITATION.cff', text => text.replace('Cite v0.3.1-proposed', 'Cite v0.2.1-proposed'));
+        await edit(dir, 'CITATION.cff', text => text.replace('of v0.3.1-proposed', 'of v0.2.1-proposed'));
         const raw = await readFile(join(dir, 'CITATION.cff'));
         await edit(dir, 'package-policy.json', text => {
           const value = JSON.parse(text);

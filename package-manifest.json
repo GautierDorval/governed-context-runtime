@@ -56,8 +56,8 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "ca97bd1212f35847edf35611e25fee41a96096fbd5864282a8dddc7aa354ed06",
-      "bytes": 1073
+      "sha256": "65a284ac10ceca040c97b9b8fc238f9bee6efa67fa58ec5f51aeb3312a74b93a",
+      "bytes": 1563
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "MAINTAINING.md",
-      "sha256": "a2478272fd8fe565afd1c641ecdd9a05e9b02c3cf4f985050e50c35fdcc506cc",
-      "bytes": 13665
+      "sha256": "717256498b4f200b6cadddf8cdef7fac2e0fddd660a1ce20fefc51549b3e6630",
+      "bytes": 13809
     },
     {
       "path": "NOTICE.md",
@@ -91,8 +91,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "e83b854b4726931c40a6b458d86e934f49ca47bf42c3e7d35fbd689f420f13c2",
-      "bytes": 11403
+      "sha256": "5534402a7ef784329785fe32dd1bbde105b47bff57b4377ceec186bef7415ada",
+      "bytes": 11527
     },
     {
       "path": "SECURITY.md",
@@ -136,8 +136,8 @@
     },
     {
       "path": "docs/en/README.md",
-      "sha256": "16747688879c373dad0a710208f126c6e19931277de45dd550c82a3592914f68",
-      "bytes": 14688
+      "sha256": "75e0d584d6eb336332317d56a9f16d3a48c5e4bddbed0ea423ecad1201e5a4d8",
+      "bytes": 14812
     },
     {
       "path": "docs/en/instance.md",
@@ -181,8 +181,8 @@
     },
     {
       "path": "docs/fr/README.md",
-      "sha256": "a584836c32311139e2d20f55068f6f1fd1e7b9eb4e7810710bffd1bd3ae8d9f2",
-      "bytes": 17112
+      "sha256": "bf38f71b67ba056788e5593257bb36dbe125ebeec7bdd9c006388c250efd7f3c",
+      "bytes": 17233
     },
     {
       "path": "docs/fr/hosted-diagnostics.md",
@@ -271,8 +271,8 @@
     },
     {
       "path": "docs/source.json",
-      "sha256": "e83af23d86c641c80d87c22ee53fd25067ffdee2450dec1ce362c3e8da537ac1",
-      "bytes": 13269
+      "sha256": "31e0389a31f00617c55a359f36719d30a2ba4573b40d51ca19a948045bac60a1",
+      "bytes": 13069
     },
     {
       "path": "docs/verification.md",
@@ -366,7 +366,7 @@
     },
     {
       "path": "package-policy.json",
-      "sha256": "e1e5d3de27c3c0448a0dfdd8c4931e1c6f408309012af834dde3d56dd3da42b5",
+      "sha256": "5086d42798bb84eb7dcd780b19947e39f710733a20fed133926e9fa45a460dde",
       "bytes": 11621
     },
     {
@@ -456,7 +456,7 @@
     },
     {
       "path": "rights.json",
-      "sha256": "c2f55bbbfff7215dd29b2ae5a860acaa7a1f3ada8240598dbfbc5510149e510b",
+      "sha256": "cc10ea7b68934f4e025623cd057c255a2e86a60a4a485f562e5da9737b1f3863",
       "bytes": 57083
     },
     {
@@ -466,8 +466,8 @@
     },
     {
       "path": "scripts/check-package.mjs",
-      "sha256": "dfce76781658d84daf69245d3be4a8feb43fb36e0939bffdadc1a3764c95192c",
-      "bytes": 16748
+      "sha256": "15f430587d2b964069c2ec56897165b643ebc6d0201a7c34762225ffbdf461a6",
+      "bytes": 17728
     },
     {
       "path": "scripts/mutation-verdict.mjs",
@@ -521,8 +521,8 @@
     },
     {
       "path": "scripts/test-regenerate.mjs",
-      "sha256": "0091e046c402d9306367deb47c52b822473eac8eeebbedf14407c9c83843d2a7",
-      "bytes": 22833
+      "sha256": "ca3a6c1351f29592f9b483f911dbfa2e3fade031c0da82384cbf025db634345c",
+      "bytes": 24277
     },
     {
       "path": "scripts/verify-t3-evidence.mjs",
