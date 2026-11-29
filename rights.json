@@ -96,7 +96,7 @@
       "path": "MAINTAINING.md",
       "source": "repository-maintenance-2026-10-14",
       "license": "CC-BY-4.0",
-      "sha256": "03f5410b12ed0e7deeb30483b335e24eba2ec57ec896e45cf748bfd8f66e991c"
+      "sha256": "717256498b4f200b6cadddf8cdef7fac2e0fddd660a1ce20fefc51549b3e6630"
     },
     {
       "path": "NOTICE.md",
@@ -108,7 +108,7 @@
       "path": "README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "6acde6418a02a70b42708044bcf61d3af60ed9162d6a9aad95fd3b9c5f490388"
+      "sha256": "5534402a7ef784329785fe32dd1bbde105b47bff57b4377ceec186bef7415ada"
     },
     {
       "path": "SECURITY.md",
@@ -162,7 +162,7 @@
       "path": "docs/en/README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "d7489a3cee52b1ee1ac41ffc2d6c4c8dcd3cec805a99472a123f812e9b5e5059"
+      "sha256": "75e0d584d6eb336332317d56a9f16d3a48c5e4bddbed0ea423ecad1201e5a4d8"
     },
     {
       "path": "docs/en/instance.md",
@@ -216,7 +216,7 @@
       "path": "docs/fr/README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "4269d09e7322cd2dde69095e1c3f6b8b78531901846ef4a3708ca62356e8e96c"
+      "sha256": "bf38f71b67ba056788e5593257bb36dbe125ebeec7bdd9c006388c250efd7f3c"
     },
     {
       "path": "docs/fr/hosted-diagnostics.md",
@@ -324,7 +324,7 @@
       "path": "docs/source.json",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "e83af23d86c641c80d87c22ee53fd25067ffdee2450dec1ce362c3e8da537ac1"
+      "sha256": "31e0389a31f00617c55a359f36719d30a2ba4573b40d51ca19a948045bac60a1"
     },
     {
       "path": "docs/verification.md",
@@ -552,7 +552,7 @@
       "path": "scripts/check-package.mjs",
       "source": "closed-export-verifier",
       "license": "Apache-2.0",
-      "sha256": "54ee45e3d05949498b93c7bb95f51fa6ec8b80202a61d4d5904a3cea71387d0f"
+      "sha256": "15f430587d2b964069c2ec56897165b643ebc6d0201a7c34762225ffbdf461a6"
     },
     {
       "path": "scripts/mutation-verdict.mjs",
@@ -618,7 +618,7 @@
       "path": "scripts/test-regenerate.mjs",
       "source": "repository-maintenance-2026-10-14",
       "license": "Apache-2.0",
-      "sha256": "bb83cc0ae3475ad5b58837ab3f1464d3ca1c608a523f99dce16805e4f3d684e7"
+      "sha256": "ca3a6c1351f29592f9b483f911dbfa2e3fade031c0da82384cbf025db634345c"
     },
     {
       "path": "scripts/verify-t3-evidence.mjs",

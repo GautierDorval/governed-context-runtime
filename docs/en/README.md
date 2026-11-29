@@ -48,7 +48,7 @@ WebMCP could provide another interface to this path, but this reference contains
 
 ## Reference version
 
-Reference edition 0.3.1-proposed is a prerelease of proposed contracts. Cite v0.3.1-proposed and the exact executed commit; the GitHub release records its publication. The hosted service follows a separate publication lifecycle. This repository contains offline reference code and fictional examples, not the hosted service, its production corpus or a turnkey deployment for other domains. The historical release tag and this later candidate identify different selections. Pin the exact commit and file digests; a Git tag alone is not an immutability guarantee.
+Reference edition 0.3.1-proposed contains proposed contracts and runnable offline examples. The GitHub release for v0.3.1-proposed records the historical edition published on 6 November 2026. Cite the archived snapshot using its version DOI. For any other revision, also record the exact Git commit and file digests you used. The hosted service and its production corpus have their own publication lifecycle. Deployment on another domain requires its own corpus and trust policy.
 
 ## Citation and theoretical context
 

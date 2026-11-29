@@ -295,17 +295,21 @@ const editionMentions = text => text.match(/\bv?\d+\.\d+\.\d+-proposed\b/g) ?? [
 const citationMessages = [...softwareCitation.matchAll(/^[^\S\r\n]*["']?message["']?[^\S\r\n]*:[^\r\n]*/gm)];
 assert.equal(citationMessages.length, 1, 'edition: exactly one citation message');
 assert.deepEqual(editionMentions(citationMessages[0][0]), ['v' + REFERENCE_EDITION], 'edition: citation message');
-// Date, edition and message have dedicated diagnostics above. Check all other
-// root lines too, so an extra field, quoted key or author cannot escape review.
+// Check the original section boundaries too: removing a correctly spelled
+// block from the middle of a YAML sequence can otherwise hide invalid nesting.
+assert.equal(citationText, softwareCitation + reviewedArchive + reviewedBook, 'citation: root, archive and book order');
+const messageLine = citationMessages[0][0];
+assert.match(messageLine, /^message: "/, 'citation: plain root key and quoted message');
+assert.doesNotThrow(() => JSON.parse(messageLine.slice('message: '.length)), 'citation: invalid quoted message');
 assert.deepEqual(
-  softwareCitation
-    .trimEnd()
-    .split('\n')
-    .filter(line => !/^(?:version|date-released|message): /.test(line)),
+  softwareCitation.trimEnd().split('\n'),
   [
     'cff-version: 1.2.0',
+    messageLine,
     'title: "Governed Context Runtime"',
     'type: software',
+    citationVersions[0][0],
+    citationDates[0][0],
     'authors:',
     ...authorLines(2),
     'url: ' + repository,

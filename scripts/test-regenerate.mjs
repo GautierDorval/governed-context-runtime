@@ -436,7 +436,8 @@ for (const extra of [
   );
 }
 
-for (const [variant, before, after] of [
+/** @type {Array<[string, string | RegExp, string]>} */
+const citationMutations = [
   ['root DOI belongs to book', 'cff-version:', 'doi: 10.5281/zenodo.24422492\ncff-version:'],
   ['preferred book', '  type: software', '  type: book'],
   ['missing root author ORCID', '    orcid: https://orcid.org/0009-0000-2056-3271\n', ''],
@@ -458,14 +459,23 @@ for (const [variant, before, after] of [
   ['second preferred citation', 'references:', 'preferred-citation:\n  type: software\nreferences:'],
   ['extra reference', 'references:', 'references:\n  - type: book\n    title: Additional book'],
   ['unreviewed root field', 'cff-version:', 'identifiers: []\ncff-version:'],
+  [
+    'archive inserted into the root keyword list',
+    /(keywords:\n)((?:  - [^\n]+\n)+)(preferred-citation:\n[\s\S]+?)(?=references:\n)/,
+    '$1$3$2',
+  ],
+  ['root message splits the author block', /(message:[^\n]+\n)([\s\S]*?authors:\n)/, '$2$1'],
+  ['root message is a YAML collection', /^message: (".*")$/m, 'message: [$1]'],
   ['changed book DOI', '    doi: 10.5281/zenodo.24422492', '    doi: 10.5281/zenodo.24659373'],
   ['software as book type', '  - type: book', '  - type: software'],
-]) {
+];
+for (const [variant, before, after] of citationMutations) {
   test('bibliographic profile refuses ' + variant + ' after refreshed digests', async t =>
     withCopy(t, async dir => {
       await edit(dir, 'CITATION.cff', text => {
-        assert(text.includes(before), 'mutation applies to the accepted profile');
-        return text.replace(before, after);
+        const changed = text.replace(before, after);
+        assert.notEqual(changed, text, 'mutation applies to the accepted profile');
+        return changed;
       });
       const raw = await readFile(join(dir, 'CITATION.cff'));
       await edit(dir, 'package-policy.json', text => {

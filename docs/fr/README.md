@@ -48,7 +48,7 @@ WebMCP pourrait fournir une autre interface vers ce parcours, mais cette référ
 
 ## Version de référence
 
-L’édition de référence 0.3.1-proposed est une préversion dont les contrats restent proposés. Citer v0.3.1-proposed et le commit exact exécuté ; la release GitHub atteste sa publication. Le service hébergé suit un cycle de publication distinct. Ce dépôt contient le code de référence hors ligne et des exemples fictifs, sans regrouper le service hébergé, son corpus de production ou un déploiement clé en main pour d’autres domaines. L’étiquette de publication historique et ce candidat ultérieur désignent des sélections distinctes. Épingler le commit exact et les empreintes des fichiers ; une étiquette Git seule ne garantit pas l’immutabilité.
+L’édition de référence 0.3.1-proposed contient les contrats proposés et des exemples exécutables hors ligne. La publication GitHub de v0.3.1-proposed atteste l’édition historique du 6 novembre 2026. Citez la version archivée à l’aide de son DOI. Pour toute autre révision, conservez aussi le commit Git exact et les empreintes des fichiers utilisés. Le service hébergé et son corpus de production suivent leur propre cycle de publication. Un déploiement sur un autre domaine exige un corpus et une politique de confiance propres à ce domaine.
 
 ## Citation et cadre théorique
 
