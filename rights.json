@@ -66,7 +66,7 @@
       "path": "CITATION.cff",
       "source": "citation",
       "license": "CC-BY-4.0",
-      "sha256": "ca97bd1212f35847edf35611e25fee41a96096fbd5864282a8dddc7aa354ed06"
+      "sha256": "65a284ac10ceca040c97b9b8fc238f9bee6efa67fa58ec5f51aeb3312a74b93a"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -96,7 +96,7 @@
       "path": "MAINTAINING.md",
       "source": "repository-maintenance-2026-10-14",
       "license": "CC-BY-4.0",
-      "sha256": "a2478272fd8fe565afd1c641ecdd9a05e9b02c3cf4f985050e50c35fdcc506cc"
+      "sha256": "03f5410b12ed0e7deeb30483b335e24eba2ec57ec896e45cf748bfd8f66e991c"
     },
     {
       "path": "NOTICE.md",
@@ -108,7 +108,7 @@
       "path": "README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "e83b854b4726931c40a6b458d86e934f49ca47bf42c3e7d35fbd689f420f13c2"
+      "sha256": "6acde6418a02a70b42708044bcf61d3af60ed9162d6a9aad95fd3b9c5f490388"
     },
     {
       "path": "SECURITY.md",
@@ -162,7 +162,7 @@
       "path": "docs/en/README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "16747688879c373dad0a710208f126c6e19931277de45dd550c82a3592914f68"
+      "sha256": "d7489a3cee52b1ee1ac41ffc2d6c4c8dcd3cec805a99472a123f812e9b5e5059"
     },
     {
       "path": "docs/en/instance.md",
@@ -216,7 +216,7 @@
       "path": "docs/fr/README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "a584836c32311139e2d20f55068f6f1fd1e7b9eb4e7810710bffd1bd3ae8d9f2"
+      "sha256": "4269d09e7322cd2dde69095e1c3f6b8b78531901846ef4a3708ca62356e8e96c"
     },
     {
       "path": "docs/fr/hosted-diagnostics.md",
@@ -438,7 +438,7 @@
       "path": "package-policy.json",
       "source": "repository-maintenance-2026-10-14",
       "license": "Apache-2.0",
-      "sha256": "e1e5d3de27c3c0448a0dfdd8c4931e1c6f408309012af834dde3d56dd3da42b5"
+      "sha256": "5086d42798bb84eb7dcd780b19947e39f710733a20fed133926e9fa45a460dde"
     },
     {
       "path": "package.json",
@@ -552,7 +552,7 @@
       "path": "scripts/check-package.mjs",
       "source": "closed-export-verifier",
       "license": "Apache-2.0",
-      "sha256": "dfce76781658d84daf69245d3be4a8feb43fb36e0939bffdadc1a3764c95192c"
+      "sha256": "54ee45e3d05949498b93c7bb95f51fa6ec8b80202a61d4d5904a3cea71387d0f"
     },
     {
       "path": "scripts/mutation-verdict.mjs",
@@ -618,7 +618,7 @@
       "path": "scripts/test-regenerate.mjs",
       "source": "repository-maintenance-2026-10-14",
       "license": "Apache-2.0",
-      "sha256": "0091e046c402d9306367deb47c52b822473eac8eeebbedf14407c9c83843d2a7"
+      "sha256": "bb83cc0ae3475ad5b58837ab3f1464d3ca1c608a523f99dce16805e4f3d684e7"
     },
     {
       "path": "scripts/verify-t3-evidence.mjs",

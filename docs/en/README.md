@@ -52,19 +52,22 @@ Reference edition 0.3.1-proposed is a prerelease of proposed contracts. Cite v0.
 
 ## Citation and theoretical context
 
-Use [CITATION.cff](../../CITATION.cff) to cite this software by Gautier Dorval
-([ORCID 0009-0000-2056-3271](https://orcid.org/0009-0000-2056-3271)), with the
-reference edition and exact executed commit. No software DOI has been reserved
-for this preparation. The existing release date belongs to the historical
-reference edition; it is not the date of a new archival deposit.
+On 29 November 2026, Gautier Dorval archived version `0.3.1-proposed+snapshot.a5ee6b3`
+of Governed Context Runtime on Zenodo. The reference code selects a context pack,
+verifies its integrity and lets a consumer decide whether to admit it under a local trust policy.
 
-The related [monograph on interpretive governance](https://doi.org/10.5281/zenodo.24422492)
-provides the theoretical framework. Its DOI identifies the book, not this
-software. The reference implementation, the monograph and subsequent analyses
-of retained pilot evidence are distinct objects with their own evidence scope.
-The software's Apache-2.0, documentation's CC BY 4.0 and reserved identity-visual
-rights remain those in [NOTICE.md](../../NOTICE.md); the book's code licence does not
-replace them.
+[Cite this software version · DOI 10.5281/zenodo.24659373](https://doi.org/10.5281/zenodo.24659373) ·
+[Access the archived files](https://zenodo.org/records/24659373) ·
+[Machine-readable citation](../../CITATION.cff).
+
+The archive corresponds to [commit `a5ee6b3`](https://github.com/GautierDorval/governed-context-runtime/tree/a5ee6b34f7015dbac98787ce6a8194900b34e3c6).
+When reporting work on another revision, also record the exact commit you ran.
+The historical reference edition `0.3.1-proposed` was released on 6 November 2026.
+The hosted service has its own deployment history.
+
+The related [interpretive governance monograph](https://doi.org/10.5281/zenodo.24422492)
+develops the theoretical framework. Component-specific rights are recorded in
+[NOTICE.md](../../NOTICE.md) and in the archive’s `RIGHTS.md`.
 
 ## Choose context
 

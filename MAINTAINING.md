@@ -57,7 +57,7 @@ An older unmarked directory, an incomplete backup or an interruption before the 
 
 Edition numbers differ from schema identifiers, fixture versions and service versions. For the current `0.3.1-proposed` candidate, update `package.json.version`, both root version fields in `package-lock.json`, `CITATION.cff.version`, `docs/source.json.documentVersion`, and explicitly `package-manifest.json.documentVersion`. Update the expected reference edition in `scripts/check-package.mjs`; preserve the manifest/documentation schema identifiers and `SCHEMA_EDITION`. Regeneration deliberately retains the previous manifest's edition and does not choose a new one. Review this metadata transition before regenerating file entries.
 
-Synchronize both source status paragraphs with the three entry README files. Refresh the reviewed CFF digest in `package-policy.json.declarationDigests`, preserving the intentional absence of a CFF licence list: file-specific rights remain in `NOTICE.md` and the registries. Leave `date-released` absent for an unapproved future candidate. For this `0.3.1-proposed` release candidate, CFF and its independent checker pin the planned UTC publication date with the single plain line `date-released: 2026-11-06`. This date does not establish publication or replace the owner's final release decision. This release transition is reviewed with the edition, not inferred by regeneration. The checker validates this repository's CFF version profile, not all YAML/CFF documents.
+Synchronize both source status paragraphs with the three entry README files. Refresh the reviewed CFF digest in `package-policy.json.declarationDigests`, preserving the intentional absence of a CFF licence list: file-specific rights remain in `NOTICE.md` and the registries. Leave `date-released` absent for an unapproved future candidate. For this `0.3.1-proposed` release candidate, CFF and its independent checker pin the planned UTC publication date with the plain root field `date-released: 2026-11-06`. This date does not establish publication or replace the owner's final release decision. This release transition is reviewed with the edition, not inferred by regeneration. The checker validates this repository's CFF version profile, not all YAML/CFF documents.
 
 The release gate rejects missing, duplicate, reformatted or changed dates even after declaration-digest regeneration. Before publishing an authorized release, set the effective publication date and review its edition-specific gate, refresh the CFF declaration digest, regenerate registries, validate and audit the final candidate, then create its commit and a distinct release tag. Record that commit outside itself. A tag is a reference that must be preserved; it does not guarantee immutability. If publication is deferred to another UTC date, update and revalidate the candidate before tagging; never backdate publication. Never move an existing tag, including `v0.2.0-proposed` and `v0.2.1-proposed`, or alter tagged bytes to fill in metadata later. The date and tests prepare the release; only the GitHub release and remote tag establish publication.
 
@@ -65,15 +65,18 @@ When a reproduction-kit input changes (including a link in a covered guide), fir
 
 ## Bibliographic identity and public archival selection
 
-`CITATION.cff` identifies the software and its author with ORCID. Its `references`
-list cites the associated monograph; neither a root software DOI nor a
-`preferred-citation` pointing to the book is admitted during this preparation.
-The independent checker applies reference-edition version and release-date gates
-to root CFF fields, so a book's nested version is a separate identity. Review a
-future software DOI insertion explicitly, update the CFF profile and declaration
-digest together, regenerate the registers and qualify the candidate. Never use
-the book DOI as a placeholder. Keep historical release dates distinct from an
-archival preparation or deposit date.
+The root of `CITATION.cff` describes the historical software edition
+`0.3.1-proposed` released on 6 November 2026. Its `preferred-citation`
+identifies the software snapshot archived on 29 November 2026 under
+[DOI 10.5281/zenodo.24659373](https://doi.org/10.5281/zenodo.24659373).
+Record the executed Git commit as well when it differs from the archived
+`a5ee6b34f7015dbac98787ce6a8194900b34e3c6`. The single book in `references`
+keeps its own DOI, version and author information.
+
+Changes to these three bibliographic identities require review of the closed
+profile in `scripts/check-package.mjs`, its rejection tests and the CFF declaration
+digest before registry regeneration. Validate the file against CFF 1.2.0 and
+check the preferred software citation before publishing a bibliographic update.
 
 The current observation-scope record is publicly minimized. Do not reintroduce
 workstation, commercial or operational details through source exports, metadata,
