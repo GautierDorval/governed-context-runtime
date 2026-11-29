@@ -428,7 +428,9 @@ const steps = {
 
 test(
   'full synthetic 560-response campaign retains 1120 judge records and never claims a native RUN',
-  {timeout: 120_000},
+  // Repeated serialization of the full durable ledger can exceed two minutes on Windows.
+  // Keep every trial and assertion; this bounds the offline test, not a provider operation.
+  {timeout: 300_000},
   async () => {
     const bucket = new Bucket();
     let sends = 0;

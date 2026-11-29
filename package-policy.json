@@ -91,6 +91,7 @@
     "records/qualification-edition-2026-10-20.md",
     "records/retained-pilot-analysis-2026-11-22.json",
     "records/retained-pilot-analysis-2026-11-22.md",
+    "records/zenodo-preparation-2026-11-28.md",
     "rights.json",
     "scripts/analyze-retained-pilot.mjs",
     "scripts/check-package.mjs",
@@ -282,7 +283,7 @@
     "default": "CC-BY-4.0"
   },
   "declarationDigests": {
-    "CITATION.cff": "1fdd7ed9ccbd8f838db83701de8e0f4f784846644de3269610f625821b66d498",
+    "CITATION.cff": "ca97bd1212f35847edf35611e25fee41a96096fbd5864282a8dddc7aa354ed06",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "LICENSES/CC-BY-4.0.txt": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
     "NOTICE.md": "7a7934e2ab684919e334e11b13c70f9859087bbc9fa23e140df7662bc65cd385"

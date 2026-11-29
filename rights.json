@@ -66,7 +66,7 @@
       "path": "CITATION.cff",
       "source": "citation",
       "license": "CC-BY-4.0",
-      "sha256": "1fdd7ed9ccbd8f838db83701de8e0f4f784846644de3269610f625821b66d498"
+      "sha256": "ca97bd1212f35847edf35611e25fee41a96096fbd5864282a8dddc7aa354ed06"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -96,7 +96,7 @@
       "path": "MAINTAINING.md",
       "source": "repository-maintenance-2026-10-14",
       "license": "CC-BY-4.0",
-      "sha256": "51563f71e062afa1c6db4762d38abb631fe63fcae2dd1bd5010794da58ed9ab8"
+      "sha256": "f2030e6bf6142887d0b3484705803e703a2efa5ed32275af85c140a17274ba1a"
     },
     {
       "path": "NOTICE.md",
@@ -108,7 +108,7 @@
       "path": "README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "96d1913b1d7e38a4600589ebd93aba28ed371ddaf9dae0e1872a1147215e6181"
+      "sha256": "e83b854b4726931c40a6b458d86e934f49ca47bf42c3e7d35fbd689f420f13c2"
     },
     {
       "path": "SECURITY.md",
@@ -162,7 +162,7 @@
       "path": "docs/en/README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "f9ac0fc03c3a7aff2849919d93fc9c11561ca81fdd0606dcddee5496ec65e208"
+      "sha256": "16747688879c373dad0a710208f126c6e19931277de45dd550c82a3592914f68"
     },
     {
       "path": "docs/en/instance.md",
@@ -216,7 +216,7 @@
       "path": "docs/fr/README.md",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "e9c705a1084b7e927ff03c34b34595aec2ce7be35e2f26f9e04ee1b11ce49390"
+      "sha256": "a584836c32311139e2d20f55068f6f1fd1e7b9eb4e7810710bffd1bd3ae8d9f2"
     },
     {
       "path": "docs/fr/hosted-diagnostics.md",
@@ -324,7 +324,7 @@
       "path": "docs/source.json",
       "source": "paired-editorial-source",
       "license": "CC-BY-4.0",
-      "sha256": "888c544a8aedc0835342aa9beffdf2c52caef106176cf44540bd34ecf96e8250"
+      "sha256": "e83af23d86c641c80d87c22ee53fd25067ffdee2450dec1ce362c3e8da537ac1"
     },
     {
       "path": "docs/verification.md",
@@ -438,7 +438,7 @@
       "path": "package-policy.json",
       "source": "repository-maintenance-2026-10-14",
       "license": "Apache-2.0",
-      "sha256": "dd6a65fb3486e2618376180c50f7d3af177d72735ca4bda61123d658336fc7e6"
+      "sha256": "e1e5d3de27c3c0448a0dfdd8c4931e1c6f408309012af834dde3d56dd3da42b5"
     },
     {
       "path": "package.json",
@@ -450,7 +450,7 @@
       "path": "records/README.md",
       "source": "qualification-edition-2026-10-20",
       "license": "CC-BY-4.0",
-      "sha256": "dae72be31a7b0b392c0c800d65a022611bb2523a71c61fa03c864fe6756a287d"
+      "sha256": "c9d813a7753c3fbe350b2a0ea0f683ce5319a6d51281afecb5a31b6760a563bb"
     },
     {
       "path": "records/archive-profile-p3-2026-10-20.md",
@@ -504,7 +504,7 @@
       "path": "records/observation-scope-2026-11-16.md",
       "source": "qualification-edition-2026-10-20",
       "license": "CC-BY-4.0",
-      "sha256": "d8d829661b42323e1faf27b8022b82a708f54a512a5d0648a0dbeab27a359a53"
+      "sha256": "8f1d4f47bb275d99944aac243f5c1acf24bcd06851bdaff138704e5b2311cc14"
     },
     {
       "path": "records/pilot-integrity-2026-11-05.md",
@@ -537,6 +537,12 @@
       "sha256": "0f12f73c42e9ec97e8e4e0bc493e17b11886cdec07529a9555e4f0562589cf1e"
     },
     {
+      "path": "records/zenodo-preparation-2026-11-28.md",
+      "source": "qualification-edition-2026-10-20",
+      "license": "CC-BY-4.0",
+      "sha256": "cb3b23ece49aed05f3a6e1aabd0141b142992cdaaa2d8c1469113cd214b85ca4"
+    },
+    {
       "path": "scripts/analyze-retained-pilot.mjs",
       "source": "qualification-edition-2026-10-20",
       "license": "Apache-2.0",
@@ -546,7 +552,7 @@
       "path": "scripts/check-package.mjs",
       "source": "closed-export-verifier",
       "license": "Apache-2.0",
-      "sha256": "548f9547e4b5291910dc528cb6bdbead0e164d2e5ee95d4a8e232b521ea39698"
+      "sha256": "dfce76781658d84daf69245d3be4a8feb43fb36e0939bffdadc1a3764c95192c"
     },
     {
       "path": "scripts/mutation-verdict.mjs",
@@ -612,7 +618,7 @@
       "path": "scripts/test-regenerate.mjs",
       "source": "repository-maintenance-2026-10-14",
       "license": "Apache-2.0",
-      "sha256": "3d50d46c56b809fb7b04c1876a38d3133bc2a669b476f1f651e4d65608c26d0d"
+      "sha256": "0091e046c402d9306367deb47c52b822473eac8eeebbedf14407c9c83843d2a7"
     },
     {
       "path": "scripts/verify-t3-evidence.mjs",
@@ -1332,7 +1338,7 @@
       "path": "test/pilot-campaign.test.mjs",
       "source": "qualification-edition-2026-10-20",
       "license": "Apache-2.0",
-      "sha256": "e3338224b8539c4a4d803555bc1522415696ab92ae76de8e3319b0f835674973"
+      "sha256": "b61357e75c3ad0ba25d6969ac117d17f64b70c3ab20a1ae3a22599f9ea63d4b2"
     },
     {
       "path": "test/pilot-execution.test.mjs",

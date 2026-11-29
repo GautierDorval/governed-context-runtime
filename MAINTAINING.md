@@ -63,6 +63,26 @@ The release gate rejects missing, duplicate, reformatted or changed dates even a
 
 When a reproduction-kit input changes (including a link in a covered guide), first run `node spec/examples/reproduction/build-manifest.mjs`, then `npm run regenerate` and `npm run regenerate:check`. The kit's historical `referenceBaseCommit` is not the final executed commit; record the latter separately. Do not regenerate the semantic bundle for scenario typography or pilot assets stored alongside it.
 
+## Bibliographic identity and public archival selection
+
+`CITATION.cff` identifies the software and its author with ORCID. Its `references`
+list cites the associated monograph; neither a root software DOI nor a
+`preferred-citation` pointing to the book is admitted during this preparation.
+The independent checker applies reference-edition version and release-date gates
+to root CFF fields, so a book's nested version is a separate identity. Review a
+future software DOI insertion explicitly, update the CFF profile and declaration
+digest together, regenerate the registers and qualify the candidate. Never use
+the book DOI as a placeholder. Keep historical release dates distinct from an
+archival preparation or deposit date.
+
+The current observation-scope record is publicly minimized. Do not reintroduce
+workstation, commercial or operational details through source exports, metadata,
+rendered notes or logs. Correcting the current file does not erase its history;
+any history-removal plan requires a separate decision and preserves private
+evidence. Record the final source commit outside that commit, along with the
+source/distribution file identities and component-specific rights. Do not move an
+existing release tag or publish a prepared contract transition for packaging.
+
 ## Optional MCP Apps companion and synchronized explanations
 
 The isolated [companion](docs/en/mcp-apps.md) is built outside this checkout; never install its dependencies under `spec/examples/mcp-apps`. The root package's dependency ban and deterministic checks remain intact. Review the companion's exact lockfile, pinned reference-source digests and third-party notices independently. It does not alter the historical reproduction kit, fixture, pilot plan or reference edition.
