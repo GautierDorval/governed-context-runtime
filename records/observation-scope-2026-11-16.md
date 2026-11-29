@@ -1,6 +1,6 @@
 # Périmètre d’observation du GCR, 16 novembre 2026
 
-## Statut de cette projection publique
+## Statut de cette version publique minimisée
 
 Ce compte rendu historique est présenté dans une version publique minimisée le
 28 novembre 2026, à partir de la projection éditoriale préparée le 23 novembre.
@@ -69,11 +69,11 @@ publique. Ce paquet ne réalise aucune vérification actuelle du service héberg
 
 ## English scope note
 
-This is a declared public editorial projection of the historical observation
+This is the minimized public source version of the historical observation
 record. It omits workstation paths, a commercial pilot reference, production
 identifiers and operational details. Context delivery, consumer admission and
 provider execution remain distinct evidence categories. The retained pilot ran
 on fictional subject matter; its aggregate analysis does not demonstrate general
-reconstruction fidelity. The current public source is minimized; earlier history is not erased. The
-preparation receipt records the selection, and executable reference modules and
+reconstruction fidelity. The current public source is minimized; earlier history
+is not erased. The preparation receipt records the selection, and executable reference modules and
 retained experimental data remain unchanged.

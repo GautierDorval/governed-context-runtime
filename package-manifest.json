@@ -81,8 +81,8 @@
     },
     {
       "path": "MAINTAINING.md",
-      "sha256": "f2030e6bf6142887d0b3484705803e703a2efa5ed32275af85c140a17274ba1a",
-      "bytes": 13575
+      "sha256": "a2478272fd8fe565afd1c641ecdd9a05e9b02c3cf4f985050e50c35fdcc506cc",
+      "bytes": 13665
     },
     {
       "path": "NOTICE.md",
@@ -421,8 +421,8 @@
     },
     {
       "path": "records/observation-scope-2026-11-16.md",
-      "sha256": "8f1d4f47bb275d99944aac243f5c1acf24bcd06851bdaff138704e5b2311cc14",
-      "bytes": 4636
+      "sha256": "db54fa86089abc4bee0e47261f3bf0a2b640c326ca2f1080ae4694d813c767c6",
+      "bytes": 4641
     },
     {
       "path": "records/pilot-integrity-2026-11-05.md",
@@ -456,7 +456,7 @@
     },
     {
       "path": "rights.json",
-      "sha256": "efd7e34d04c47874220c014153dc7119e2c937cac129a3a6ebcc8552da917658",
+      "sha256": "c2f55bbbfff7215dd29b2ae5a860acaa7a1f3ada8240598dbfbc5510149e510b",
       "bytes": 57083
     },
     {
