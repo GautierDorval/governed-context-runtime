@@ -48,7 +48,23 @@ WebMCP pourrait fournir une autre interface vers ce parcours, mais cette référ
 
 ## Version de référence
 
-L’édition de référence 0.3.1-proposed est une préversion dont les contrats restent proposés. Citer v0.3.1-proposed et le commit exact exécuté ; la release GitHub atteste sa publication. Le service hébergé suit un cycle de publication distinct. Ce dépôt contient le code de référence hors ligne et des exemples fictifs, sans regrouper le service hébergé, son corpus de production ou un déploiement clé en main pour d’autres domaines. L’étiquette de publication fixe les octets distribués ; main peut contenir des changements ultérieurs.
+L’édition de référence 0.3.1-proposed est une préversion dont les contrats restent proposés. Citer v0.3.1-proposed et le commit exact exécuté ; la release GitHub atteste sa publication. Le service hébergé suit un cycle de publication distinct. Ce dépôt contient le code de référence hors ligne et des exemples fictifs, sans regrouper le service hébergé, son corpus de production ou un déploiement clé en main pour d’autres domaines. L’étiquette de publication historique et ce candidat ultérieur désignent des sélections distinctes. Épingler le commit exact et les empreintes des fichiers ; une étiquette Git seule ne garantit pas l’immutabilité.
+
+## Citation et cadre théorique
+
+Utiliser [CITATION.cff](../../CITATION.cff) pour citer ce logiciel de Gautier Dorval
+([ORCID 0009-0000-2056-3271](https://orcid.org/0009-0000-2056-3271)), avec l’édition
+de référence et le commit exact exécuté. Aucun DOI logiciel n’a été réservé pour
+cette préparation. La date de release existante appartient à l’édition historique
+de référence, pas à un nouveau dépôt d’archive.
+
+La [monographie sur la gouvernance interprétative](https://doi.org/10.5281/zenodo.24422492)
+fournit le cadre théorique. Son DOI identifie le livre, pas ce logiciel.
+L’implémentation de référence, la monographie et les analyses ultérieures des
+preuves conservées du pilote restent des objets distincts, chacun avec sa portée
+de preuve. Les droits Apache-2.0 du logiciel, CC BY 4.0 de la documentation et
+les droits réservés des visuels d’identité restent ceux de [NOTICE.md](../../NOTICE.md) ;
+la licence du code du livre ne les remplace pas.
 
 ## Choisir le contexte
 

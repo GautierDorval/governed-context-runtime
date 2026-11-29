@@ -230,13 +230,31 @@ assert(
   !/^\s*["']?license["']?\s*:/m.test(file('CITATION.cff').toString()),
   'CFF lists alternative licences; the split is declared in NOTICE.md',
 );
-// The owner-authorized release fixes this date before the immutable tag is created.
+// This closed CFF profile keeps the software identity separate from its book reference.
+const citationText = file('CITATION.cff').toString();
+assert.equal((citationText.match(/^type: software$/gm) ?? []).length, 1, 'citation: software type');
+assert(
+  !/^["']?(?:doi|preferred-citation)["']?\s*:/m.test(citationText),
+  'citation: no software DOI or preferred book citation',
+);
+assert.equal((citationText.match(/^authors:$/gm) ?? []).length, 1, 'citation: one software author block');
+assert(
+  citationText.includes(
+    'authors:\n  - family-names: Dorval\n    given-names: Gautier\n    orcid: https://orcid.org/0009-0000-2056-3271\n',
+  ),
+  'citation: reviewed software author and ORCID',
+);
+assert.equal((citationText.match(/^references:$/gm) ?? []).length, 1, 'citation: one reference list');
+assert(citationText.includes('references:\n  - type: book\n'), 'citation: related monograph is a book');
+assert.equal((citationText.match(/^    doi: 10\.5281\/zenodo\.24422492$/gm) ?? []).length, 1, 'citation: book DOI');
+// Only this reviewed book block is exempt from the software edition gates.
+// Other indented or quoted duplicate fields remain errors, as in the original profile.
+const reviewedBookReference =
+  'references:\n  - type: book\n    title: "Interpretive governance of AI systems: Reconstruction fidelity, control architectures and preliminary empirical studies"\n    authors:\n      - family-names: Dorval\n        given-names: Gautier\n        orcid: https://orcid.org/0009-0000-2056-3271\n    year: 2026\n    version: 1.0.0\n    doi: 10.5281/zenodo.24422492\n    url: https://doi.org/10.5281/zenodo.24422492\n';
+const softwareCitation = citationText.replace(reviewedBookReference, '');
+// Preserve the reviewed historical release date; a Git tag alone is not an immutability guarantee.
 // This is an edition-specific CFF profile, not a general YAML/date validator.
-const citationDates = [
-  ...file('CITATION.cff')
-    .toString()
-    .matchAll(/^[^\S\r\n]*["']?date-released["']?[^\S\r\n]*:[^\r\n]*/gm),
-];
+const citationDates = [...softwareCitation.matchAll(/^[^\S\r\n]*["']?date-released["']?[^\S\r\n]*:[^\r\n]*/gm)];
 assert.equal(citationDates.length, 1, 'edition: exactly one release date');
 assert.equal(citationDates[0][0], 'date-released: 2026-11-06', 'edition: reviewed release date');
 {
@@ -248,21 +266,14 @@ assert.equal(citationDates[0][0], 'date-released: 2026-11-06', 'edition: reviewe
 const docs = parse(file('docs/source.json'));
 assert.equal(docs.documentVersion, REFERENCE_EDITION, 'edition: documentation source');
 // This is the repository CFF profile, not a general YAML or CFF validator.
-const citationVersions = [
-  ...file('CITATION.cff')
-    .toString()
-    .matchAll(/^[^\S\r\n]*["']?version["']?[^\S\r\n]*:[^\r\n]*/gm),
-];
+const citationVersions = [...softwareCitation.matchAll(/^[^\S\r\n]*["']?version["']?[^\S\r\n]*:[^\r\n]*/gm)];
 assert.equal(citationVersions.length, 1, 'edition: exactly one plain CFF version');
 assert.equal(citationVersions[0][0], 'version: ' + REFERENCE_EDITION, 'edition: CFF');
+assert(citationText.includes(reviewedBookReference), 'citation: reviewed monograph identity');
 // Bind current citation prose without constraining historical records or the rest of the wording.
 /** @param {string} text */
 const editionMentions = text => text.match(/\bv?\d+\.\d+\.\d+-proposed\b/g) ?? [];
-const citationMessages = [
-  ...file('CITATION.cff')
-    .toString()
-    .matchAll(/^[^\S\r\n]*["']?message["']?[^\S\r\n]*:[^\r\n]*/gm),
-];
+const citationMessages = [...softwareCitation.matchAll(/^[^\S\r\n]*["']?message["']?[^\S\r\n]*:[^\r\n]*/gm)];
 assert.equal(citationMessages.length, 1, 'edition: exactly one citation message');
 assert.deepEqual(editionMentions(citationMessages[0][0]), ['v' + REFERENCE_EDITION], 'edition: citation message');
 for (const lang of /** @type {const} */ (['en', 'fr']))

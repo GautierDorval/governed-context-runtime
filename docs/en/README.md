@@ -48,7 +48,23 @@ WebMCP could provide another interface to this path, but this reference contains
 
 ## Reference version
 
-Reference edition 0.3.1-proposed is a prerelease of proposed contracts. Cite v0.3.1-proposed and the exact executed commit; the GitHub release records its publication. The hosted service follows a separate publication lifecycle. This repository contains offline reference code and fictional examples, not the hosted service, its production corpus or a turnkey deployment for other domains. The release tag fixes the distributed bytes; main may contain later changes.
+Reference edition 0.3.1-proposed is a prerelease of proposed contracts. Cite v0.3.1-proposed and the exact executed commit; the GitHub release records its publication. The hosted service follows a separate publication lifecycle. This repository contains offline reference code and fictional examples, not the hosted service, its production corpus or a turnkey deployment for other domains. The historical release tag and this later candidate identify different selections. Pin the exact commit and file digests; a Git tag alone is not an immutability guarantee.
+
+## Citation and theoretical context
+
+Use [CITATION.cff](../../CITATION.cff) to cite this software by Gautier Dorval
+([ORCID 0009-0000-2056-3271](https://orcid.org/0009-0000-2056-3271)), with the
+reference edition and exact executed commit. No software DOI has been reserved
+for this preparation. The existing release date belongs to the historical
+reference edition; it is not the date of a new archival deposit.
+
+The related [monograph on interpretive governance](https://doi.org/10.5281/zenodo.24422492)
+provides the theoretical framework. Its DOI identifies the book, not this
+software. The reference implementation, the monograph and subsequent analyses
+of retained pilot evidence are distinct objects with their own evidence scope.
+The software's Apache-2.0, documentation's CC BY 4.0 and reserved identity-visual
+rights remain those in [NOTICE.md](../../NOTICE.md); the book's code licence does not
+replace them.
 
 ## Choose context
 

@@ -59,9 +59,29 @@ Edition numbers differ from schema identifiers, fixture versions and service ver
 
 Synchronize both source status paragraphs with the three entry README files. Refresh the reviewed CFF digest in `package-policy.json.declarationDigests`, preserving the intentional absence of a CFF licence list: file-specific rights remain in `NOTICE.md` and the registries. Leave `date-released` absent for an unapproved future candidate. For this `0.3.1-proposed` release candidate, CFF and its independent checker pin the planned UTC publication date with the single plain line `date-released: 2026-11-06`. This date does not establish publication or replace the owner's final release decision. This release transition is reviewed with the edition, not inferred by regeneration. The checker validates this repository's CFF version profile, not all YAML/CFF documents.
 
-The release gate rejects missing, duplicate, reformatted or changed dates even after declaration-digest regeneration. Before publishing an authorized release, set the effective publication date and review its edition-specific gate, refresh the CFF declaration digest, regenerate registries, validate and audit the final candidate, then create its commit and immutable tag. Record that commit outside itself. If publication is deferred to another UTC date, update and revalidate the candidate before tagging; never backdate publication. Never move an existing tag, including `v0.2.0-proposed` and `v0.2.1-proposed`, or alter tagged bytes to fill in metadata later. The date and tests prepare the release; only the GitHub release and remote tag establish publication.
+The release gate rejects missing, duplicate, reformatted or changed dates even after declaration-digest regeneration. Before publishing an authorized release, set the effective publication date and review its edition-specific gate, refresh the CFF declaration digest, regenerate registries, validate and audit the final candidate, then create its commit and a distinct release tag. Record that commit outside itself. A tag is a reference that must be preserved; it does not guarantee immutability. If publication is deferred to another UTC date, update and revalidate the candidate before tagging; never backdate publication. Never move an existing tag, including `v0.2.0-proposed` and `v0.2.1-proposed`, or alter tagged bytes to fill in metadata later. The date and tests prepare the release; only the GitHub release and remote tag establish publication.
 
 When a reproduction-kit input changes (including a link in a covered guide), first run `node spec/examples/reproduction/build-manifest.mjs`, then `npm run regenerate` and `npm run regenerate:check`. The kit's historical `referenceBaseCommit` is not the final executed commit; record the latter separately. Do not regenerate the semantic bundle for scenario typography or pilot assets stored alongside it.
+
+## Bibliographic identity and public archival selection
+
+`CITATION.cff` identifies the software and its author with ORCID. Its `references`
+list cites the associated monograph; neither a root software DOI nor a
+`preferred-citation` pointing to the book is admitted during this preparation.
+The independent checker applies reference-edition version and release-date gates
+to root CFF fields, so a book's nested version is a separate identity. Review a
+future software DOI insertion explicitly, update the CFF profile and declaration
+digest together, regenerate the registers and qualify the candidate. Never use
+the book DOI as a placeholder. Keep historical release dates distinct from an
+archival preparation or deposit date.
+
+The current observation-scope record is publicly minimized. Do not reintroduce
+workstation, commercial or operational details through source exports, metadata,
+rendered notes or logs. Correcting the current file does not erase its history;
+any history-removal plan requires a separate decision and preserves private
+evidence. Record the final source commit outside that commit, along with the
+source/distribution file identities and component-specific rights. Do not move an
+existing release tag or publish a prepared contract transition for packaging.
 
 ## Optional MCP Apps companion and synchronized explanations
 

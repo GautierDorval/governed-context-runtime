@@ -12,6 +12,22 @@ A hosted instance is available at [context.gautierdorval.com](https://context.ga
 
 By [Gautier Dorval](https://gautierdorval.com/). [English guide](docs/en/README.md) · [Guide français](docs/fr/README.md)
 
+## Citation and theoretical context
+
+Use [CITATION.cff](CITATION.cff) to cite this software by Gautier Dorval
+([ORCID 0009-0000-2056-3271](https://orcid.org/0009-0000-2056-3271)), with the
+reference edition and exact executed commit. No software DOI has been reserved
+for this preparation. The existing release date belongs to the historical
+reference edition; it is not the date of a new archival deposit.
+
+The related [monograph on interpretive governance](https://doi.org/10.5281/zenodo.24422492)
+provides the theoretical framework. Its DOI identifies the book, not this
+software. The reference implementation, the monograph and subsequent analyses
+of retained pilot evidence are distinct objects with their own evidence scope.
+The software's Apache-2.0, documentation's CC BY 4.0 and reserved identity-visual
+rights remain those in [NOTICE.md](NOTICE.md); the book's code licence does not
+replace them.
+
 ## What you can use today
 
 | Your goal | Available resource | Scope |
@@ -73,7 +89,7 @@ Use a static canonical page for a simple definition or an ordinary editorial cit
 
 The [October 19, 2026 producer observation](evidence/instance-2026-10-19.json) records the deployed service checks: 564 root-file responses, six MCP exchanges with five direct comparisons, and a separate Runtime smoke over 156 indexed resources. The [October 14](evidence/instance-2026-10-14.json) and [October 12](evidence/instance-2026-10-12.json) observations remain historical. These service observations are separate from the [synthetic publication](evidence/publication.json) and fictional demo. They do not establish continuous availability, spontaneous adoption or model-fidelity effects. The [tested-client matrix](docs/en/instance.md#tested-clients) states the clients and versions actually examined.
 
-Reference edition 0.3.1-proposed is a prerelease of proposed contracts. Cite v0.3.1-proposed and the exact executed commit; the GitHub release records its publication. The hosted service follows a separate publication lifecycle. This repository contains offline reference code and fictional examples, not the hosted service, its production corpus or a turnkey deployment for other domains. The release tag fixes the distributed bytes; main may contain later changes.
+Reference edition 0.3.1-proposed is a prerelease of proposed contracts. Cite v0.3.1-proposed and the exact executed commit; the GitHub release records its publication. The hosted service follows a separate publication lifecycle. This repository contains offline reference code and fictional examples, not the hosted service, its production corpus or a turnkey deployment for other domains. The historical release tag and this later candidate identify different selections. Pin the exact commit and file digests; a Git tag alone is not an immutability guarantee.
 
 ## Offline consumer and interpretation boundaries
 

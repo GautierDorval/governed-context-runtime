@@ -436,6 +436,30 @@ for (const extra of [
   );
 }
 
+for (const variant of ['software-doi', 'preferred-book', 'author-orcid', 'book-doi', 'book-type']) {
+  test('software and related book remain distinct after refreshed digests: ' + variant, async t =>
+    withCopy(t, async dir => {
+      await edit(dir, 'CITATION.cff', text => {
+        if (variant === 'software-doi') return text + 'doi: 10.5281/zenodo.24422492\n';
+        if (variant === 'preferred-book') return text + 'preferred-citation:\n  type: book\n';
+        if (variant === 'author-orcid') return text.replace('    orcid: https://orcid.org/0009-0000-2056-3271\n', '');
+        if (variant === 'book-doi')
+          return text.replace('    doi: 10.5281/zenodo.24422492', '    doi: 10.5281/zenodo.1');
+        return text.replace('  - type: book', '  - type: software');
+      });
+      const raw = await readFile(join(dir, 'CITATION.cff'));
+      await edit(dir, 'package-policy.json', text => {
+        const value = JSON.parse(text);
+        value.declarationDigests['CITATION.cff'] = hash(raw);
+        return JSON.stringify(value, null, 2) + '\n';
+      });
+      await write(dir);
+      assert.deepEqual(await check(dir), [], 'identity must hold even when the digest registers are refreshed');
+      assert.match(checker(dir), /^FAIL .*(citation:|edition:)/);
+    }),
+  );
+}
+
 for (const variant of ['cff-message', 'en-status', 'fr-status', 'both-status']) {
   test('current citation refuses a stale edition after refreshed digests: ' + variant, async t =>
     withCopy(t, async dir => {

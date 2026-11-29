@@ -7,6 +7,7 @@ date-released: 2026-11-06
 authors:
   - family-names: Dorval
     given-names: Gautier
+    orcid: https://orcid.org/0009-0000-2056-3271
 url: https://github.com/GautierDorval/governed-context-runtime
 repository-code: https://github.com/GautierDorval/governed-context-runtime
 keywords:
@@ -15,3 +16,14 @@ keywords:
   - verification
   - Model Context Protocol
   - AI governance
+references:
+  - type: book
+    title: "Interpretive governance of AI systems: Reconstruction fidelity, control architectures and preliminary empirical studies"
+    authors:
+      - family-names: Dorval
+        given-names: Gautier
+        orcid: https://orcid.org/0009-0000-2056-3271
+    year: 2026
+    version: 1.0.0
+    doi: 10.5281/zenodo.24422492
+    url: https://doi.org/10.5281/zenodo.24422492
