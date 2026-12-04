@@ -31,6 +31,12 @@ The related [interpretive governance monograph](https://doi.org/10.5281/zenodo.2
 develops the theoretical framework. Component-specific rights are recorded in
 [NOTICE.md](NOTICE.md) and in the archive’s `RIGHTS.md`.
 
+The related [SSA-E + A2 + Dual Web doctrinal edition 1.4.0](https://doi.org/10.5281/zenodo.24789241)
+by Gautier Dorval (3 December 2026) supplies an archived doctrinal reference.
+Its English report with French abstract is distinct from this software edition and its
+[exact source v1.4.0](https://github.com/GautierDorval/ssa-e-a2-doctrine/tree/944608145eebdfa8ca5e6f1c6aa7a3c0be777886).
+This bibliographic link changes no runtime contract, component status or hosted-service claim.
+
 ## What you can use today
 
 | Your goal | Available resource | Scope |
