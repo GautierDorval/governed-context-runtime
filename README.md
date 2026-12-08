@@ -45,7 +45,7 @@ The report places the reference software alongside documentary methods for check
 
 **SEO interprétatif : qualité des sources, Dual Web et gouvernance interprétative.** Le rapport situe le logiciel de référence parmi les méthodes de vérification de la provenance et de la portée d’une affirmation. Il distingue le résultat d’une admission déterministe de l’observation d’un usage par un système tiers.
 
-[BibTeX](docs/publications/zenodo-24950980.bib) · [All versions / Toutes les versions](https://doi.org/10.5281/zenodo.24950979).
+[Report citation in BibTeX](https://zenodo.org/records/24950980/export/bibtex) · [All versions / Toutes les versions](https://doi.org/10.5281/zenodo.24950979).
 
 ## What you can use today
 
