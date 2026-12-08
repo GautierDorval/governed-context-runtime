@@ -37,6 +37,16 @@ Its English report with French abstract is distinct from this software edition a
 [exact source v1.4.0](https://github.com/GautierDorval/ssa-e-a2-doctrine/tree/944608145eebdfa8ca5e6f1c6aa7a3c0be777886).
 This bibliographic link changes no runtime contract, component status or hosted-service claim.
 
+### Interpretive SEO / SEO interprétatif
+
+**[Interpretive SEO: Source quality, Dual Web and interpretive governance](https://doi.org/10.5281/zenodo.24950980)** · Gautier Dorval · Report 1.0.0 · Zenodo · 2026-12-07.
+
+The report places the reference software alongside documentary methods for checking the provenance and scope of a claim. Its discussion distinguishes a deterministic admission result from evidence about how a third-party system used the source.
+
+**SEO interprétatif : qualité des sources, Dual Web et gouvernance interprétative.** Le rapport situe le logiciel de référence parmi les méthodes de vérification de la provenance et de la portée d’une affirmation. Il distingue le résultat d’une admission déterministe de l’observation d’un usage par un système tiers.
+
+[Report citation in BibTeX](https://zenodo.org/records/24950980/export/bibtex) · [All versions / Toutes les versions](https://doi.org/10.5281/zenodo.24950979).
+
 ## What you can use today
 
 | Your goal | Available resource | Scope |
