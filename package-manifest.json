@@ -456,7 +456,7 @@
     },
     {
       "path": "rights.json",
-      "sha256": "d1963e6bcc82a1cd6cb4ffa79412fb55d44d9b846de52f6ac9800b19ca9034f9",
+      "sha256": "2d58bd1f91be6362266eaadc45324841e2e12a979fcf88a41eafdd40fe652667",
       "bytes": 57083
     },
     {
@@ -666,7 +666,7 @@
     },
     {
       "path": "spec/examples/mcp-apps/package-lock.json",
-      "sha256": "d03cc593426acda31c11a705869d3421afe3c643d1587efbcbbb31d2f2459e9e",
+      "sha256": "e42021f2734f011bf33a3751c70f7c3fd172a19d2d5e2a9da97f850bbcdea8ab",
       "bytes": 24898
     },
     {
