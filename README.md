@@ -27,6 +27,8 @@ When reporting work on another revision, also record the exact commit you ran.
 The historical reference edition `0.3.1-proposed` was released on 6 November 2026.
 The hosted service has its own deployment history.
 
+The first-party preprint [The power to admit evidence](https://doi.org/10.5281/zenodo.24907326) cites the retained pilot record and asks how to evaluate omissions and the weight given to dependent sources. Its proposed evaluation concerns evidence admission. The repository’s software version and its measurements retain their own citation and scope.
+
 The related [interpretive governance monograph](https://doi.org/10.5281/zenodo.24422492)
 develops the theoretical framework. Component-specific rights are recorded in
 [NOTICE.md](NOTICE.md) and in the archive’s `RIGHTS.md`.

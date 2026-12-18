@@ -91,8 +91,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "c9938fc785a415739c453de2585ebde14c9bdcb9d245eafe155aedce924d169c",
-      "bytes": 12978
+      "sha256": "d994cce69dc82e17aefc9ecdf4d9b03f882f00c708faf001d5b5bcc90de95169",
+      "bytes": 13332
     },
     {
       "path": "SECURITY.md",
@@ -456,7 +456,7 @@
     },
     {
       "path": "rights.json",
-      "sha256": "4ac7670af42e7addfad2a2c72169b248239732ba5f94e739869d7bad8e62786e",
+      "sha256": "2d58bd1f91be6362266eaadc45324841e2e12a979fcf88a41eafdd40fe652667",
       "bytes": 57083
     },
     {
