@@ -792,7 +792,7 @@
       "path": "spec/examples/mcp-apps/package-lock.json",
       "source": "qualification-edition-2026-10-20",
       "license": "Apache-2.0",
-      "sha256": "d03cc593426acda31c11a705869d3421afe3c643d1587efbcbbb31d2f2459e9e"
+      "sha256": "e42021f2734f011bf33a3751c70f7c3fd172a19d2d5e2a9da97f850bbcdea8ab"
     },
     {
       "path": "spec/examples/mcp-apps/package.json",
