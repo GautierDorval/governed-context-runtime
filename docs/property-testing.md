@@ -4,7 +4,7 @@
 
 ## Reproduce the complete campaign
 
-Use Node **24.17.0 or newer**, the exact locked **fast-check 4.10.2**, and **Python 3.14.9**. With PowerShell:
+Use Node **24.17.0 or newer**, the exact locked **fast-check 4.11.0**, and **Python 3.14.9**. With PowerShell:
 
 ```powershell
 npm ci --ignore-scripts
@@ -15,7 +15,7 @@ npm run test:dev
 
 The supplied brief proposed Python 3.13.18, whose [official release directory](https://www.python.org/ftp/python/3.13.18/) contains source archives but no Windows installer. The implementation selects the locally available 3.14.9 and pins that same exact version in CI. The complete differential corpus must pass under the selected version; another installed version is refused. CI prepares it with [actions/setup-python v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0), pinned to `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`. Preparing that workflow is not evidence of a remote CI execution.
 
-The lockfile adds only fast-check 4.10.2 and its resolved transitive package pure-rand 8.4.2, both MIT, as development dependencies. Their installed licence texts were reviewed. No package source is vendored, and neither package is imported by the public runtime or dependency-free entrypoints. Update licence review and the exact lock when changing either dependency.
+The lockfile adds only fast-check 4.11.0 and its resolved transitive package pure-rand 8.4.2, both MIT, as development dependencies. Their installed licence texts were reviewed. No package source is vendored, and neither package is imported by the public runtime or dependency-free entrypoints. Update licence review and the exact lock when changing either dependency.
 
 ## Domains and independent witnesses
 

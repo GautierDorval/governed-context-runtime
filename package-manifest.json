@@ -36,7 +36,7 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "9c786b50762b2418815b86b7287c36d2e291b9c84c2c304836d35453c8ae78fa",
+      "sha256": "1925b41befd78c2a6cc9ecb46a540b80a31ee788701028d2635114d95d479464",
       "bytes": 4194
     },
     {
@@ -246,7 +246,7 @@
     },
     {
       "path": "docs/property-testing.md",
-      "sha256": "07e0541f8ab1a3d67229c68be5683cdcee57248bd8479862f61d9045b22f267b",
+      "sha256": "acc81b5ade78c3a0c26233702d8386576e00497abb1972810454045a865df528",
       "bytes": 14881
     },
     {
@@ -361,7 +361,7 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "e6cbcbaaa7912fe6b3bc3fd8d8fe5cfd7bc4060494cb63457bbc0d85c94f4ba3",
+      "sha256": "2397b836e1813fcd92404183f166d94a8018900c3fb5d26584ae45f60e68a59d",
       "bytes": 17408
     },
     {
@@ -371,7 +371,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "8322a9caf8cf4f9481552708ba79136d16fd94364a1f94bcfc74613e4a5684ba",
+      "sha256": "5d89ace614a5536636784ba8a5c4038938fb99a62de14837a994049c89b33f50",
       "bytes": 2754
     },
     {
@@ -456,7 +456,7 @@
     },
     {
       "path": "rights.json",
-      "sha256": "2d58bd1f91be6362266eaadc45324841e2e12a979fcf88a41eafdd40fe652667",
+      "sha256": "dcad740f5ea0b8b641313a0a1b2f22fba7f66c4c11dd7f741f07be068a9ce63f",
       "bytes": 57083
     },
     {
@@ -501,7 +501,7 @@
     },
     {
       "path": "scripts/run-property-tests.mjs",
-      "sha256": "d8b3677c8ec141079c155e3343ff2c50a027bee3628ee4f2ec5773914de95f45",
+      "sha256": "5a9ea4f980f55d7d813ad68ca8cb8ceced8c5b6f47dfb957cb7bdd860446b11c",
       "bytes": 9808
     },
     {

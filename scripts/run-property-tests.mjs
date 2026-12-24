@@ -136,7 +136,7 @@ const remaining = () => {
 try {
   const [major, minor] = process.versions.node.split('.').map(Number);
   if (major < 24 || (major === 24 && minor < 17)) throw Error('Node 24.17.0 or newer required');
-  if (fc.__version !== '4.10.2') throw Error('fast-check 4.10.2 required');
+  if (fc.__version !== '4.11.0') throw Error('fast-check 4.11.0 required');
   const git = /** @param {string[]} parts */ parts =>
     execFileSync('git', ['-C', root, ...parts], {
       encoding: 'utf8',

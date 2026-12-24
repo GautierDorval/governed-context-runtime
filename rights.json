@@ -42,7 +42,7 @@
       "path": ".github/workflows/verify.yml",
       "source": "pinned-read-only-workflow",
       "license": "Apache-2.0",
-      "sha256": "9c786b50762b2418815b86b7287c36d2e291b9c84c2c304836d35453c8ae78fa"
+      "sha256": "1925b41befd78c2a6cc9ecb46a540b80a31ee788701028d2635114d95d479464"
     },
     {
       "path": ".gitignore",
@@ -294,7 +294,7 @@
       "path": "docs/property-testing.md",
       "source": "qualification-edition-2026-10-20",
       "license": "CC-BY-4.0",
-      "sha256": "07e0541f8ab1a3d67229c68be5683cdcee57248bd8479862f61d9045b22f267b"
+      "sha256": "acc81b5ade78c3a0c26233702d8386576e00497abb1972810454045a865df528"
     },
     {
       "path": "docs/release-0.2.1-proposed.md",
@@ -432,7 +432,7 @@
       "path": "package-lock.json",
       "source": "repository-maintenance-2026-10-14",
       "license": "Apache-2.0",
-      "sha256": "e6cbcbaaa7912fe6b3bc3fd8d8fe5cfd7bc4060494cb63457bbc0d85c94f4ba3"
+      "sha256": "2397b836e1813fcd92404183f166d94a8018900c3fb5d26584ae45f60e68a59d"
     },
     {
       "path": "package-policy.json",
@@ -444,7 +444,7 @@
       "path": "package.json",
       "source": "closed-package-configuration",
       "license": "Apache-2.0",
-      "sha256": "8322a9caf8cf4f9481552708ba79136d16fd94364a1f94bcfc74613e4a5684ba"
+      "sha256": "5d89ace614a5536636784ba8a5c4038938fb99a62de14837a994049c89b33f50"
     },
     {
       "path": "records/README.md",
@@ -594,7 +594,7 @@
       "path": "scripts/run-property-tests.mjs",
       "source": "qualification-edition-2026-10-20",
       "license": "Apache-2.0",
-      "sha256": "d8b3677c8ec141079c155e3343ff2c50a027bee3628ee4f2ec5773914de95f45"
+      "sha256": "5a9ea4f980f55d7d813ad68ca8cb8ceced8c5b6f47dfb957cb7bdd860446b11c"
     },
     {
       "path": "scripts/svg-profile.mjs",
