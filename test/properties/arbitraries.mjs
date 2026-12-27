@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 /** @typedef {null | boolean | number | string | Json[] | {[key: string]: Json}} Json */
 export const BOUNDS = Object.freeze({stringCodePoints: 32, stringUtf16Units: 64, members: 8, depth: 6});
 export const unicodeString = fc.oneof(

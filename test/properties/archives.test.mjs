@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {generateKeyPairSync, sign} from 'node:crypto';
 import {bundle as fixture} from '../synthetic.mjs';
 import {inspectVerifiedPack, consumeVerifiedPack} from '../../spec/examples/verified-pack.mjs';
@@ -138,7 +138,7 @@ const meta = (id, seed, runs = 20) => ({
 });
 propertyTest(
   meta('archive-valid-controls', 31300, 1),
-  fc.asyncProperty(fc.constant(null), async () => {
+  fc.property(fc.constant(null), async () => {
     assert((await verifySnapshot(initial.snapshot, reader(initial), initial.expectedIntents)).length > 0);
     for (const lang of ['fr', 'en']) {
       let calls = 0;
@@ -154,7 +154,7 @@ propertyTest(
 );
 propertyTest(
   meta('archive-member-set', 31301),
-  fc.asyncProperty(
+  fc.property(
     fc.integer({min: 0, max: count - 1}),
     fc.constantFrom('extra', 'missing', 'replace'),
     fc.constantFrom(...fields),
@@ -173,7 +173,7 @@ propertyTest(
 );
 propertyTest(
   meta('archive-envelope-bytes', 31302),
-  fc.asyncProperty(fc.integer({min: 0, max: count - 1}), fc.boolean(), async (index, spacing) => {
+  fc.property(fc.integer({min: 0, max: count - 1}), fc.boolean(), async (index, spacing) => {
     const b = clone(),
       a = envelope(b, index);
     const raw = Buffer.from(
@@ -186,7 +186,7 @@ propertyTest(
 );
 propertyTest(
   meta('archive-address-length', 31303),
-  fc.asyncProperty(
+  fc.property(
     fc.integer({min: 0, max: count - 1}),
     fc.constantFrom('address', 'length', 'digest'),
     async (index, kind) => {
@@ -244,7 +244,7 @@ async function opaque(data, encoded, nonce) {
 }
 propertyTest(
   meta('archive-base64', 31304),
-  fc.asyncProperty(fc.integer({min: 1, max: 15}), fc.boolean(), fc.nat({max: 100000}), async (bits, two, nonce) => {
+  fc.property(fc.integer({min: 1, max: 15}), fc.boolean(), fc.nat({max: 100000}), async (bits, two, nonce) => {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
     const data = two ? [102, 111] : [102],
       valid = two ? 'Zm8=' : 'Zg==',
@@ -261,7 +261,7 @@ propertyTest(
 );
 propertyTest(
   meta('archive-fixed-boundaries', 31305, 1),
-  fc.asyncProperty(fc.constant(null), async () => {
+  fc.property(fc.constant(null), async () => {
     for (const index of [0, count - 1]) {
       const b = clone(),
         a = envelope(b, index);

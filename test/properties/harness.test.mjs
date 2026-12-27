@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {mkdtemp, writeFile, readFile, readdir, mkdir, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {configuration, assertPropertyResult} from './harness.mjs';
+import {configuration, assertPropertyResult, checkProperty} from './harness.mjs';
 import {runFile, verdict} from '../../scripts/mutation-verdict.mjs';
 import {runBounded} from '../../scripts/property-process.mjs';
 import {replaceUnique} from '../../scripts/test-property-mutations.mjs';
@@ -18,7 +18,7 @@ if (!config.only || config.only === 'harness-controls')
     const base = resolve(tmpdir()),
       dir = await mkdtemp(join(base, 'gcr-property-controls-'));
     const moduleURL = /** @param {string} p */ p => JSON.stringify(pathToFileURL(join(root, p)).href);
-    const header = `import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport fc from ${moduleURL('node_modules/fast-check/lib/fast-check.js')};\nimport {runProperty} from ${moduleURL('test/properties/harness.mjs')};\n`;
+    const header = `import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport * as fc from ${JSON.stringify(import.meta.resolve('fast-check'))};\nimport {runProperty} from ${moduleURL('test/properties/harness.mjs')};\n`;
     const records = [];
     const codepoints = /** @param {string} a @param {string} b */ (a, b) => {
       const left = Array.from(a, c => c.codePointAt(0) ?? 0),
@@ -31,7 +31,7 @@ if (!config.only || config.only === 'harness-controls')
       [historicalValue, 31401, 5000],
       [pythonValue(), 31402, 1000],
     ])) {
-      const values = fc.sample(arbitrary, {seed, numRuns});
+      const values = await fc.sample(arbitrary, {seed, numRuns});
       const keySets = values.flatMap(v =>
         v !== null && typeof v === 'object' && !Array.isArray(v) ? [Object.keys(v)] : [],
       );
@@ -43,13 +43,13 @@ if (!config.only || config.only === 'harness-controls')
       assert(numeric > 0, 'Python stream must include numeric keys');
       coverage.push({seed, numRuns, ordering, numeric});
     }
-    const texts = fc.sample(pythonText, {seed: 31403, numRuns: 1000});
+    const texts = await fc.sample(pythonText, {seed: 31403, numRuns: 1000});
     for (const point of [0x1c, 0x1d, 0x1e, 0x1f, 0x85, 0xfeff])
       assert(
         texts.some(v => v.startsWith(String.fromCodePoint(point)) || v.endsWith(String.fromCodePoint(point))),
         'Python text stream must exercise distinct trim boundaries: ' + point,
       );
-    for (const [short, long] of fc.sample(numericKeyPair, {seed: 31003, numRuns: 100})) {
+    for (const [short, long] of await fc.sample(numericKeyPair, {seed: 31003, numRuns: 100})) {
       assert(Number(short) < Number(long));
       assert(long < short);
     }
@@ -150,7 +150,7 @@ if (!config.only || config.only === 'harness-controls')
       const failedSummary = JSON.parse(await readFile(join(failedBase, reportDirs[0], 'report.json'), 'utf8'));
       assert.equal(failedSummary.status, 'FAIL');
       assert.equal(failedSummary.completeFixedSeedQualification, false);
-      const skipped = fc.check(
+      const skipped = await checkProperty(
         fc.property(fc.integer(), () => fc.pre(false)),
         {numRuns: 5, maxSkipsPerRun: 1},
       );
@@ -160,11 +160,32 @@ if (!config.only || config.only === 'harness-controls')
         () => assertPropertyResult(skipped, 'skip-control'),
         error => error instanceof Error && !(error instanceof assert.AssertionError),
       );
-      const interrupted = fc.check(
-        fc.property(fc.integer(), () => true),
-        {numRuns: 1000, plugins: [fc.interruptAfterTimeLimit(0, {failOnInterrupt: true})]},
+      // In v5 the time-limit plugin rejects after observers receive the interrupted run.
+      /** @type {{details?: fc.RunDetails<[number]>}} */
+      const timeout = {};
+      await assert.rejects(
+        fc.assert(
+          fc.property(fc.integer(), () => true),
+          {
+            numRuns: 1000,
+            noDefaultPlugins: true,
+            plugins: [
+              () => ({
+                onAllRunsComplete(details) {
+                  timeout.details = details;
+                },
+              }),
+              fc.interruptAfterTimeLimit(0, {failOnInterrupt: true}),
+            ],
+          },
+        ),
+        error =>
+          error instanceof Error &&
+          !(error instanceof assert.AssertionError) &&
+          /Property interrupted/.test(error.message),
       );
-      assert(interrupted.interrupted);
+      const interrupted = timeout.details;
+      assert(interrupted?.interrupted);
       assert.throws(
         () => assertPropertyResult(interrupted, 'interrupt-control'),
         error => error instanceof Error && !(error instanceof assert.AssertionError),
