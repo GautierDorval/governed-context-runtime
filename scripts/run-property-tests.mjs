@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join, resolve, relative, isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {runBounded, requireSuccess} from './property-process.mjs';
 import {pythonVersion} from '../test/properties/python-oracle.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -136,7 +136,7 @@ const remaining = () => {
 try {
   const [major, minor] = process.versions.node.split('.').map(Number);
   if (major < 24 || (major === 24 && minor < 17)) throw Error('Node 24.17.0 or newer required');
-  if (fc.__version !== '4.10.2') throw Error('fast-check 4.10.2 required');
+  if (fc.__version !== '5.0.1') throw Error('fast-check 5.0.1 required');
   const git = /** @param {string[]} parts */ parts =>
     execFileSync('git', ['-C', root, ...parts], {
       encoding: 'utf8',

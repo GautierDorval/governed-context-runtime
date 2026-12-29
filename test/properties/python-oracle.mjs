@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {mkdtemp, readFile, writeFile, stat, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {runBounded, requireSuccess} from '../../scripts/property-process.mjs';
 import {historicalValue, pythonValue, pythonText} from './arbitraries.mjs';
-import {runProperty, configuration} from './harness.mjs';
+import {runProperty, configuration, checkProperty} from './harness.mjs';
 import {canonical, textBytes} from '../../spec/reference/verification.mjs';
 import {equalBytes} from './oracles.mjs';
 /** @import {Configuration} from './harness.mjs' */
@@ -99,7 +99,7 @@ export async function runPythonOracle(options = {}) {
     /** @type {Inputs} */ const input = {historical: [], nfc: [], text: []};
     for (const c of campaigns) {
       // Same deterministic property stream as the comparison below, with no SUT selection.
-      const collection = fc.check(
+      const collection = await checkProperty(
         fc.property(c.arbitrary, value => {
           input[c.family].push(value);
         }),
@@ -113,7 +113,7 @@ export async function runPythonOracle(options = {}) {
     const reports = [];
     for (const c of campaigns) {
       const cache = new Map(input[c.family].map((value, i) => [JSON.stringify(value), expected[c.family][i]]));
-      const property = fc.asyncProperty(c.arbitrary, async value => {
+      const property = fc.property(c.arbitrary, async value => {
         const key = JSON.stringify(value);
         let oracle = cache.get(key);
         if (oracle === undefined) {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {strictParse, canonical} from '../../spec/reference/verification.mjs';
 import {asciiString, unicodeString} from './arbitraries.mjs';
 import {propertyTest} from './harness.mjs';

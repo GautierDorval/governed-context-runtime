@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import test from 'node:test';
 import {AssertionError} from 'node:assert';
 import {mkdirSync, mkdtempSync, writeFileSync, readFileSync} from 'node:fs';
@@ -34,6 +34,30 @@ export function configuration() {
     .digest('hex');
   return cached;
 }
+/** Preserve run details so the harness can classify the original failure.
+ * @template T
+ * @param {fc.Property<T>} property
+ * @param {fc.Parameters<T>} parameters
+ * @returns {Promise<fc.RunDetails<T>>}
+ */
+export async function checkProperty(property, parameters) {
+  /** @type {{details?: fc.RunDetails<T>}} */
+  const run = {};
+  await fc.assert(property, {
+    ...parameters,
+    noDefaultPlugins: true,
+    plugins: [
+      ...(parameters.plugins ?? []),
+      () => ({
+        onAllRunsComplete(details) {
+          run.details = details;
+        },
+      }),
+    ],
+  });
+  if (!run.details) throw new Error('Missing fast-check run details');
+  return run.details;
+}
 /** Only contractual assertions are translated into node:test assertion failures.
  * Interruptions, exhausted generators and unexpected exceptions remain harness failures.
  * @template T @param {fc.RunDetails<T>} result @param {string} reproduction
@@ -55,7 +79,7 @@ export function assertPropertyResult(result, reproduction) {
     operator: 'property',
   });
 }
-/** @template {unknown[]} T @param {PropertyMeta} meta @param {fc.IRawProperty<T>} property
+/** @template {unknown[]} T @param {PropertyMeta} meta @param {fc.Property<T>} property
  * @param {Configuration} [overrides] */
 export async function runProperty(meta, property, overrides = {}) {
   const config = {...configuration(), ...overrides};
@@ -67,7 +91,7 @@ export async function runProperty(meta, property, overrides = {}) {
     ...(config.path === undefined ? {} : {path: config.path}),
   };
   const started = performance.now();
-  const result = await fc.check(property, parameters);
+  const result = await checkProperty(property, parameters);
   const replayPath = result.counterexamplePath ?? config.path ?? '';
   const selection = config.mutation
     ? `--campaign mutations --mutation ${config.mutation}`
@@ -114,7 +138,7 @@ export async function runProperty(meta, property, overrides = {}) {
   assertPropertyResult(result, command);
   return report;
 }
-/** @template {unknown[]} T @param {PropertyMeta} meta @param {fc.IRawProperty<T>} property
+/** @template {unknown[]} T @param {PropertyMeta} meta @param {fc.Property<T>} property
  * @param {Configuration} [overrides] */
 export function propertyTest(meta, property, overrides = {}) {
   const only = overrides.only ?? configuration().only;

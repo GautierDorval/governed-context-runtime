@@ -4,7 +4,7 @@
 
 ## Reproduce the complete campaign
 
-Use Node **24.17.0 or newer**, the exact locked **fast-check 4.10.2**, and **Python 3.14.9**. With PowerShell:
+Use Node **24.17.0 or newer**, the exact locked **fast-check 5.0.1**, and **Python 3.14.9**. With PowerShell:
 
 ```powershell
 npm ci --ignore-scripts
@@ -15,7 +15,7 @@ npm run test:dev
 
 The supplied brief proposed Python 3.13.18, whose [official release directory](https://www.python.org/ftp/python/3.13.18/) contains source archives but no Windows installer. The implementation selects the locally available 3.14.9 and pins that same exact version in CI. The complete differential corpus must pass under the selected version; another installed version is refused. CI prepares it with [actions/setup-python v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0), pinned to `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`. Preparing that workflow is not evidence of a remote CI execution.
 
-The lockfile adds only fast-check 4.10.2 and its resolved transitive package pure-rand 8.4.2, both MIT, as development dependencies. Their installed licence texts were reviewed. No package source is vendored, and neither package is imported by the public runtime or dependency-free entrypoints. Update licence review and the exact lock when changing either dependency.
+The lockfile adds only fast-check 5.0.1 and its resolved transitive package pure-rand 8.4.2, both MIT, as development dependencies. Their installed licence texts were reviewed. No package source is vendored, and neither package is imported by the public runtime or dependency-free entrypoints. Update licence review and the exact lock when changing either dependency.
 
 ## Domains and independent witnesses
 
@@ -72,7 +72,7 @@ The two reviewed injected-fault witnesses are the U+E000/U+10000 sort pair and t
 
 Each targeted mutation must match its source exactly once. The portable equivalent uses an explicit UTF-16 comparator; the collision equivalent searches the same string-key set with includes. These change the implementation rather than append comments. Original and semantically equivalent controls must pass, and the altered verifier must fail the named property with one contractual assertion. Properties are loaded from the installed development package while the altered subject stays in an owned temporary copy, so missing `node_modules` in a copied package cannot masquerade as detection.
 
-The adapter uses `fc.check` and its original error instance. A contract assertion or an unexpected `VerificationError` refusal of a constructed valid input becomes a property assertion. Subject calls are not wrapped in generic `assert.doesNotThrow`; expected-refusal validators rethrow unrelated errors. A `TypeError`, `ReferenceError`, load/process failure, exhausted preconditions or interruption remains a harness failure, including when the exception originates inside the verifier. Existing structured `node:test` verdict logic is reused unchanged. Controls execute a true property, an assertion violation, a TypeError, too many skipped values, an interrupted run, a blocked synchronous child, output overflow, missing Python and a deliberately false Python oracle. Additional controls run the actual mutation pipeline with subject ReferenceError/TypeError variants and require rejection as other failures, with passing original/equivalent controls. A genuine unexpected verifier refusal must instead remain an assertion. The false-oracle and assertion controls must really exit nonzero. Mutation commands themselves succeed only when their expected fault is correctly detected and both valid controls pass.
+The adapter awaits `fc.assert` and captures the final run details through `onAllRunsComplete`. It retains the original error instance for classification. Missing run details fail the harness. A contract assertion or an unexpected `VerificationError` refusal of a constructed valid input becomes a property assertion. Subject calls are not wrapped in generic `assert.doesNotThrow`; expected-refusal validators rethrow unrelated errors. A `TypeError`, `ReferenceError`, load/process failure, exhausted preconditions or interruption remains a harness failure, including when the exception originates inside the verifier. Existing structured `node:test` verdict logic is reused unchanged. Controls execute a true property, an assertion violation, a TypeError, too many skipped values, an interrupted run, a blocked synchronous child, output overflow, missing Python and a deliberately false Python oracle. Additional controls run the actual mutation pipeline with subject ReferenceError/TypeError variants and require rejection as other failures, with passing original/equivalent controls. A genuine unexpected verifier refusal must instead remain an assertion. The false-oracle and assertion controls must really exit nonzero. Mutation commands themselves succeed only when their expected fault is correctly detected and both valid controls pass.
 
 ## Package maintenance and scope
 
